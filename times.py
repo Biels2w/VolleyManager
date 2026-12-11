@@ -30,7 +30,7 @@ def buscar_time(times, nome):
     for buscar_nome_time in times:
         if nome.strip().lower() == buscar_nome_time["nome"].lower():
             return buscar_nome_time
-    return 
+    return None
 
 #================================================================================================
 
@@ -39,7 +39,7 @@ def remover_time(times, nome):
 
     if time_encontrado:
         times.remove(time_encontrado)
-        print(f"O time '{nome}' foi removido.")
+        print(f"O time '{time_encontrado['nome']}' foi removido.")
     else:
         print(f"Time não encontrado! O time '{nome}' não está cadastrado. ")
 
