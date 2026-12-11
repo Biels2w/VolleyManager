@@ -36,3 +36,24 @@ def listar_jogadores(times, nome_time):
     print(f"Jogadores do time '{time_encontrado['nome']}':")
     for indice, jogador in enumerate(time_encontrado["jogadores"], 1):
         print(f"{indice} - {jogador['nome']}")
+
+#==============================================================================================================================
+
+def buscar_jogador(times, nome_time, nome_jogador):
+    nome_jogador = nome_jogador.strip()
+
+    if nome_jogador == "":
+        print("Insira um nome para realizar a busca")
+        return None
+
+    time_encontrado = buscar_time(times, nome_time)
+
+    if not time_encontrado:
+        print(f"O time '{nome_time}' não está cadastrado.")
+        return None
+
+    for jogador in time_encontrado["jogadores"]:
+        if nome_jogador.lower() == jogador["nome"].lower():
+            return jogador
+
+    return None
