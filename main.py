@@ -1,5 +1,6 @@
 from times import cadastrar_time, listar_times, buscar_time, remover_time, editar_time
 from jogadores import cadastrar_jogador, listar_jogadores, buscar_jogador, remover_jogador, editar_jogador
+from partidas import cadastrar_partida, listar_partidas, buscar_partida, remover_partida, registrar_resultado
 
 times = []
 partidas = []
@@ -16,6 +17,11 @@ while True:
     print("8 - Remover jogador")
     print("9 - Editar time")
     print("10 - Editar jogador")
+    print("11 - Cadastrar partida")
+    print("12 - Listar partidas")
+    print("13 - Buscar partida")
+    print("14 - Remover partida")
+    print("15 - Registrar resultado")
     print("0 - Sair")
 
     opcao = input("Escolha uma opção: ").strip()
@@ -30,7 +36,7 @@ while True:
     elif opcao == "3":
         buscar = input("Digite o nome do time que deseja encontrar: ")
         time_encontrado = buscar_time(times, buscar)
-        
+
         if time_encontrado:
             print(f"Time encontrado! O time '{time_encontrado['nome']}' está cadastrado.")
         else:
@@ -125,6 +131,60 @@ while True:
         editar_jogador(
             times, nome_time, nome_atual, novo_nome
         )
+
+    elif opcao == "11":
+
+        nome_a = input("Nome do primeiro time: ")
+        nome_b = input("Nome do segundo time: ")
+
+        cadastrar_partida(times, partidas, nome_a, nome_b)
+
+
+    elif opcao == "12":
+
+        listar_partidas(partidas)
+
+
+    elif opcao == "13":
+
+        try:
+            id_partida = int(input("ID da partida: "))
+
+            partida = buscar_partida(partidas, id_partida)
+
+            if partida:
+                listar_partidas([partida])
+            else:
+                print("Partida não encontrada.")
+
+        except ValueError:
+            print("Digite um ID válido.")
+
+    elif opcao == "14":
+
+        try:
+            id_partida = int(input("ID da partida: "))
+
+            remover_partida(partidas, id_partida)
+
+        except ValueError:
+            print("Digite um ID válido.")
+
+
+    elif opcao == "15":
+
+        try:
+            id_partida = int(input("ID da partida: "))
+
+            sets_a = int(input("Sets do primeiro time: "))
+            sets_b = int(input("Sets do segundo time: "))
+
+            registrar_resultado(
+                partidas, id_partida, sets_a, sets_b
+            )
+
+        except ValueError:
+            print("Digite apenas números inteiros.")
 
     
     elif opcao == "0":
