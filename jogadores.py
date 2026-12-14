@@ -82,3 +82,35 @@ def remover_jogador(times, nome_time, nome_jogador):
         f"O jogador '{jogador_encontrado['nome']}' "
         f"foi removido do time '{time_encontrado['nome']}'."
     )
+
+#==============================================================================================================================
+
+def editar_jogador(times, nome_time, nome_atual, novo_nome):
+
+    novo_nome = novo_nome.strip()
+
+    jogador = buscar_jogador(
+        times, nome_time, nome_atual
+    )
+
+    if not jogador:
+        print("Jogador não encontrado.")
+        return
+
+    if not novo_nome:
+        print("O novo nome não pode estar vazio.")
+        return
+
+    jogador_existente = buscar_jogador(
+        times, nome_time, novo_nome
+    )
+
+    if jogador_existente and jogador_existente is not jogador:
+        print("Já existe um jogador com esse nome.")
+        return
+
+    jogador["nome"] = novo_nome
+
+    print(f"Jogador atualizado para '{novo_nome}'.")
+
+#==============================================================================================================================
