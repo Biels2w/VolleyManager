@@ -89,3 +89,13 @@ def remover_partida(partidas, id_partida):
     print(f"Partida {id_partida} removida.")
 
 #==============================================================================================================================
+
+def validar_resultado(sets_a, sets_b):
+
+    if sets_a == 3 and 0 <= sets_b <= 2:
+        return True
+
+    if sets_b == 3 and 0 <= sets_a <= 2:
+        return True
+
+    return False
