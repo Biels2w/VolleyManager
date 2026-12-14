@@ -1,49 +1,98 @@
-# 🏐 VolleyManager
+# VolleyManager
 
-Sistema de gerenciamento de campeonatos de vôlei.
+Sistema de gerenciamento de campeonatos de vôlei,
+desenvolvido progressivamente com Python e tecnologias web.
 
 ## Sobre o projeto
 
-O VolleyManager é um projeto desenvolvido para praticar
-lógica de programação, desenvolvimento web e construção
-de APIs utilizando Python e Flask.
-
-## Tecnologias
-
-- Python
-- Flask
-- HTML
-- CSS
-- JavaScript
-- SQLite
-- Git
+O VolleyManager tem como objetivo aplicar conhecimentos
+de lógica de programação, estruturas de dados, programação
+orientada a objetos, bancos de dados, APIs e desenvolvimento web.
 
 ## Status
 
-🚧 Em desenvolvimento
+V1 - Lógica de programação em Python concluída.
 
-## Objetivos
+## Funcionalidades
 
-- [x] Cadastro de times
-- [x] Cadastro de jogadores
-- [ ] Cadastro de partidas
-- [ ] Registro de resultados
-- [ ] Classificação automática
-- [ ] Banco de dados
-- [ ] API REST
-- [ ] Interface web
-- [ ] Dashboard
-- [ ] Estatísticas
-- [ ] Simulação de partidas
+### Gerenciamento de times
 
-## Progresso
+- [x] Cadastro
+- [x] Listagem
+- [x] Busca
+- [x] Edição
+- [x] Remoção
 
-- [x] V1 — Cadastro e listagem de times
-- [x] V1 — Cadastro de jogadores
-- [ ] V1 — Cadastro de partidas
-- [ ] V1 — Registro de resultados
-- [ ] V1 — Classificação do campeonato
-- [ ] V2 — Programação orientada a objetos
-- [ ] V3 — Banco de dados SQLite
-- [ ] V4 — API com Flask
-- [ ] V5 — Front-end
+### Gerenciamento de jogadores
+
+- [x] Cadastro por time
+- [x] Listagem
+- [x] Busca
+- [x] Edição
+- [x] Remoção
+
+### Gerenciamento de partidas
+
+- [x] Cadastro
+- [x] Listagem
+- [x] Busca
+- [x] Remoção
+- [x] Registro de resultados
+- [x] Validação de placares
+
+### Campeonato
+
+- [x] Sistema de pontuação
+- [x] Classificação automática
+- [x] Estatísticas dos times
+- [x] Persistência em JSON
+- [x] Testes automatizados
+
+## Tecnologias utilizadas
+
+- Python
+- JSON
+- Pytest
+- Git
+- GitHub
+
+## Tecnologias planejadas
+
+- Flask
+- SQLite
+- HTML5
+- CSS3
+- JavaScript
+
+## Como executar
+
+Na raiz do projeto, execute:
+
+    python main.py
+
+## Como executar os testes
+
+Instale o pytest:
+
+    python -m pip install pytest
+
+Execute:
+
+    python -m pytest -v
+
+## Roadmap
+
+- [x] V1 - Lógica de programação em Python
+- [ ] V2 - Programação orientada a objetos
+- [ ] V3 - Banco de dados SQLite
+- [ ] V4 - API REST com Flask
+- [ ] V5 - Interface web
+- [ ] V6 - Dashboard
+- [ ] V7 - Estatísticas avançadas
+- [ ] V8 - Simulação de partidas
+
+## Autor
+
+Gabriel de Oliveira Costa
+
+Estudante de Engenharia de Software - PUC Minas.
