@@ -92,3 +92,46 @@ def ordenar_classificacao(classificacao):
 
 #==============================================================================================================================
 
+def exibir_classificacao(times, partidas):
+
+    if not times:
+        print("Não existem times cadastrados.")
+        return
+
+    classificacao = gerar_classificacao(times, partidas)
+
+    classificacao = ordenar_classificacao(classificacao)
+
+    print("\n" + "=" * 76)
+    print("CLASSIFICAÇÃO DO CAMPEONATO")
+    print("=" * 76)
+
+    print(
+        f"{'POS':<5}"
+        f"{'TIME':<22}"
+        f"{'PTS':>6}"
+        f"{'J':>6}"
+        f"{'V':>6}"
+        f"{'D':>6}"
+        f"{'SV':>6}"
+        f"{'SP':>6}"
+    )
+
+    print("-" * 76)
+
+    for posicao, time in enumerate(classificacao, 1):
+
+        print(
+            f"{posicao:<5}"
+            f"{time['nome']:<22}"
+            f"{time['pontos']:>6}"
+            f"{time['jogos']:>6}"
+            f"{time['vitorias']:>6}"
+            f"{time['derrotas']:>6}"
+            f"{time['sets_vencidos']:>6}"
+            f"{time['sets_perdidos']:>6}"
+        )
+
+    print("=" * 76)
+
+#==============================================================================================================================

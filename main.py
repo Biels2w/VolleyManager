@@ -1,6 +1,7 @@
 from times import cadastrar_time, listar_times, buscar_time, remover_time, editar_time
 from jogadores import cadastrar_jogador, listar_jogadores, buscar_jogador, remover_jogador, editar_jogador
 from partidas import cadastrar_partida, listar_partidas, buscar_partida, remover_partida, registrar_resultado
+from classificacao import exibir_classificacao
 
 times = []
 partidas = []
@@ -22,6 +23,7 @@ while True:
     print("13 - Buscar partida")
     print("14 - Remover partida")
     print("15 - Registrar resultado")
+    print("16 - Classificação do campeonato")
     print("0 - Sair")
 
     opcao = input("Escolha uma opção: ").strip()
@@ -185,6 +187,9 @@ while True:
 
         except ValueError:
             print("Digite apenas números inteiros.")
+
+    elif opcao == "16":
+        exibir_classificacao(times, partidas)
 
     
     elif opcao == "0":
