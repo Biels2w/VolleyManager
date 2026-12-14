@@ -2,6 +2,7 @@ from times import cadastrar_time, listar_times, buscar_time, remover_time, edita
 from jogadores import cadastrar_jogador, listar_jogadores, buscar_jogador, remover_jogador, editar_jogador
 
 times = []
+partidas = []
 
 while True:
     print("\n===== VOLLEYMANAGER =====")
@@ -85,19 +86,19 @@ while True:
         remover_jogador(times, nome_time, nome_jogador)
 
     elif opcao == "9":
-    
+
         nome_atual = input("Nome atual do time: ")
         novo_nome = input("Novo nome do time: ")
-    
+
         editar_time(times, nome_atual, novo_nome)
-    
-    
+
+
     elif opcao == "10":
-    
+
         nome_time = input("Nome do time: ")
         nome_atual = input("Nome atual do jogador: ")
         novo_nome = input("Novo nome do jogador: ")
-    
+
         editar_jogador(
             times, nome_time, nome_atual, novo_nome
         )
