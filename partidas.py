@@ -99,3 +99,25 @@ def validar_resultado(sets_a, sets_b):
         return True
 
     return False
+
+#==============================================================================================================================
+
+def registrar_resultado(partidas, id_partida, sets_a, sets_b):
+
+    partida = buscar_partida(partidas, id_partida)
+
+    if not partida:
+        print("Partida não encontrada.")
+        return
+
+    if not validar_resultado(sets_a, sets_b):
+        print("Resultado inválido.")
+        return
+
+    partida["sets_a"] = sets_a
+    partida["sets_b"] = sets_b
+    partida["status"] = "finalizada"
+
+    print("Resultado registrado com sucesso!")
+
+#==============================================================================================================================
