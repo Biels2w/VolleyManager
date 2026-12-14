@@ -1,5 +1,5 @@
-from times import cadastrar_time, listar_times, buscar_time, remover_time
-from jogadores import cadastrar_jogador, listar_jogadores, buscar_jogador, remover_jogador
+from times import cadastrar_time, listar_times, buscar_time, remover_time, editar_time
+from jogadores import cadastrar_jogador, listar_jogadores, buscar_jogador, remover_jogador, editar_jogador
 
 times = []
 
@@ -13,6 +13,8 @@ while True:
     print("6 - Listar jogadores")
     print("7 - Buscar jogador")
     print("8 - Remover jogador")
+    print("9 - Editar time")
+    print("10 - Editar jogador")
     print("0 - Sair")
 
     opcao = input("Escolha uma opção: ").strip()
@@ -81,6 +83,24 @@ while True:
         nome_jogador = input("Digite o nome do jogador: ")
 
         remover_jogador(times, nome_time, nome_jogador)
+
+    elif opcao == "9":
+    
+        nome_atual = input("Nome atual do time: ")
+        novo_nome = input("Novo nome do time: ")
+    
+        editar_time(times, nome_atual, novo_nome)
+    
+    
+    elif opcao == "10":
+    
+        nome_time = input("Nome do time: ")
+        nome_atual = input("Nome atual do jogador: ")
+        novo_nome = input("Novo nome do jogador: ")
+    
+        editar_jogador(
+            times, nome_time, nome_atual, novo_nome
+        )
 
     
     elif opcao == "0":
