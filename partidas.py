@@ -62,3 +62,16 @@ def listar_partidas(partidas):
                 f"{time_a} {partida['sets_a']} x "
                 f"{partida['sets_b']} {time_b}"
             )
+
+#==============================================================================================================================
+
+def buscar_partida(partidas, id_partida):
+
+    for partida in partidas:
+
+        if partida["id"] == id_partida:
+            return partida
+
+    return None
+
+#==============================================================================================================================
