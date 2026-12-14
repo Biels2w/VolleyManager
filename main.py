@@ -30,14 +30,37 @@ while True:
     elif opcao == "3":
         buscar = input("Digite o nome do time que deseja encontrar: ")
         time_encontrado = buscar_time(times, buscar)
+        
         if time_encontrado:
             print(f"Time encontrado! O time '{time_encontrado['nome']}' está cadastrado.")
         else:
             print(f"Time não encontrado! O time '{buscar}' não está cadastrado.")
     
     elif opcao == "4":
-        remover = input("Digite o nome do time que deseja remover: ")
-        remover_time(times, remover)
+
+        nome = input("Digite o nome do time que deseja remover: ")
+
+        time_encontrado = buscar_time(times, nome)
+
+        if not time_encontrado:
+            print("Time não encontrado.")
+
+        else:
+            possui_partida = False
+
+            for partida in partidas:
+
+                if (
+                    partida["time_a"] is time_encontrado
+                    or partida["time_b"] is time_encontrado
+                ):
+                    possui_partida = True
+                    break
+
+            if possui_partida:
+                print("O time possui partidas cadastradas.")
+            else:
+                remover_time(times, nome)
 
     elif opcao == "5":
         time_desejado = input("Em qual time deseja cadastrar o jogador: ")
