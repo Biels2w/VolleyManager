@@ -57,3 +57,28 @@ def buscar_jogador(times, nome_time, nome_jogador):
             return jogador
 
     return None
+
+#==============================================================================================================================
+
+def remover_jogador(times, nome_time, nome_jogador):
+
+    time_encontrado = buscar_time(times, nome_time)
+
+    if not time_encontrado:
+        print(f"O time '{nome_time}' não está cadastrado.")
+        return
+
+    jogador_encontrado = buscar_jogador(
+        times, nome_time, nome_jogador
+    )
+
+    if not jogador_encontrado:
+        print(f"O jogador '{nome_jogador}' não está cadastrado.")
+        return
+
+    time_encontrado["jogadores"].remove(jogador_encontrado)
+
+    print(
+        f"O jogador '{jogador_encontrado['nome']}' "
+        f"foi removido do time '{time_encontrado['nome']}'."
+    )
