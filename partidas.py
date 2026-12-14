@@ -34,3 +34,31 @@ def cadastrar_partida(times, partidas, nome_time_a, nome_time_b):
         f"Partida {id_partida} cadastrada: "
         f"{time_a['nome']} x {time_b['nome']}"
     )
+
+#==============================================================================================================================
+
+def listar_partidas(partidas):
+
+    if not partidas:
+        print("Não existem partidas cadastradas.")
+        return
+
+    for partida in partidas:
+
+        time_a = partida["time_a"]["nome"]
+        time_b = partida["time_b"]["nome"]
+
+        if partida["status"] == "pendente":
+
+            print(
+                f"{partida['id']} - "
+                f"{time_a} x {time_b} | Pendente"
+            )
+
+        else:
+
+            print(
+                f"{partida['id']} - "
+                f"{time_a} {partida['sets_a']} x "
+                f"{partida['sets_b']} {time_b}"
+            )
