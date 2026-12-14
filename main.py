@@ -2,6 +2,7 @@ from times import cadastrar_time, listar_times, buscar_time, remover_time, edita
 from jogadores import cadastrar_jogador, listar_jogadores, buscar_jogador, remover_jogador, editar_jogador
 from partidas import cadastrar_partida, listar_partidas, buscar_partida, remover_partida, registrar_resultado
 from classificacao import exibir_classificacao
+from estatisticas import exibir_estatisticas
 
 times = []
 partidas = []
@@ -24,6 +25,7 @@ while True:
     print("14 - Remover partida")
     print("15 - Registrar resultado")
     print("16 - Classificação do campeonato")
+    print("17 - Estatísticas de um time")
     print("0 - Sair")
 
     opcao = input("Escolha uma opção: ").strip()
@@ -190,6 +192,12 @@ while True:
 
     elif opcao == "16":
         exibir_classificacao(times, partidas)
+
+    elif opcao == "17":
+    
+        nome_time = input("Digite o nome do time: ")
+    
+        exibir_estatisticas(times, partidas, nome_time)
 
     
     elif opcao == "0":
