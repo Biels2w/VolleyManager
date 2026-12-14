@@ -44,3 +44,27 @@ def remover_time(times, nome):
         print(f"Time não encontrado! O time '{nome}' não está cadastrado. ")
 
 #================================================================================================
+
+def editar_time(times, nome_atual, novo_nome):
+
+    novo_nome = novo_nome.strip()
+
+    time_encontrado = buscar_time(times, nome_atual)
+
+    if not time_encontrado:
+        print("Time não encontrado.")
+        return
+
+    if not novo_nome:
+        print("O novo nome não pode estar vazio.")
+        return
+
+    time_existente = buscar_time(times, novo_nome)
+
+    if time_existente and time_existente is not time_encontrado:
+        print("Já existe um time com esse nome.")
+        return
+
+    time_encontrado["nome"] = novo_nome
+
+    print(f"Time atualizado para '{novo_nome}'.")
