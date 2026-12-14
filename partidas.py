@@ -75,3 +75,17 @@ def buscar_partida(partidas, id_partida):
     return None
 
 #==============================================================================================================================
+
+def remover_partida(partidas, id_partida):
+
+    partida = buscar_partida(partidas, id_partida)
+
+    if not partida:
+        print("Partida não encontrada.")
+        return
+
+    partidas.remove(partida)
+
+    print(f"Partida {id_partida} removida.")
+
+#==============================================================================================================================
