@@ -75,3 +75,20 @@ def gerar_classificacao(times, partidas):
             time_a["derrotas"] += 1
 
     return list(classificacao.values())
+
+#==============================================================================================================================
+
+def ordenar_classificacao(classificacao):
+
+    return sorted(
+        classificacao,
+        key=lambda time: (
+            time["pontos"],
+            time["vitorias"],
+            time["sets_vencidos"] - time["sets_perdidos"]
+        ),
+        reverse=True
+    )
+
+#==============================================================================================================================
+
