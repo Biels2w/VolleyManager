@@ -5,10 +5,44 @@ from classificacao import exibir_classificacao
 from estatisticas import exibir_estatisticas
 from dados import salvar_dados, carregar_dados
 
+def salvar_com_seguranca(times, partidas):
+    try:
+        salvar_dados(times, partidas)
+
+    except (OSError, ValueError) as erro:
+        print(f"Não foi possível salvar: {erro}")
+        print(
+            "As alterações continuam na memória. "
+            "Corrija o problema e tente sair novamente."
+        )
+        return False
+
+    print("Dados salvos com sucesso!")
+    return True
+
 
 def executar_menu():
+    try:
+        times, partidas = carregar_dados()
 
-    times, partidas = carregar_dados()
+    except (OSError, ValueError) as erro:
+        print(f"Não foi possível carregar o campeonato: {erro}")
+        print(
+            "O arquivo foi preservado. Corrija-o ou restaure "
+            "uma cópia antes de abrir novamente."
+        )
+        return
+
+    try:
+        executar_opcoes(times, partidas)
+
+    except (EOFError, KeyboardInterrupt):
+        print("\nEntrada encerrada. Salvando os dados antes de sair...")
+
+        if not salvar_com_seguranca(times, partidas):
+            print("Encerrado sem salvar as alterações pendentes.")
+
+def executar_opcoes(times, partidas):
 
     while True:
 
@@ -197,20 +231,18 @@ def executar_menu():
             exibir_classificacao(times, partidas)
 
         elif opcao == "17":
-
             nome_time = input("Digite o nome do time: ")
-
             exibir_estatisticas(times, partidas, nome_time)
 
         
         elif opcao == "0":
-        
-            salvar_dados(times, partidas)
-        
-            print("Dados salvos com sucesso!")
-            print("Saindo...")
-        
-            break
+            if salvar_com_seguranca(times, partidas):
+                print("Saindo...")
+                break
         
         else:
             print("Opção inválida!")
+
+        # Salva após as opções que podem alterar os dados.
+        if opcao in {"1", "4", "5", "8", "9", "10", "11", "14", "15"}:
+            salvar_com_seguranca(times, partidas)
