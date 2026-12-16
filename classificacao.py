@@ -1,4 +1,12 @@
+from partidas import validar_resultado
+
 def calcular_pontos(sets_a, sets_b):
+
+    if not validar_resultado(sets_a, sets_b):
+        raise ValueError(
+            "Placar inválido: o vencedor precisa de 3 sets "
+            "e o perdedor de 0 a 2."
+        )
 
     if sets_a == 3:
 
@@ -74,20 +82,19 @@ def gerar_classificacao(times, partidas):
             time_b["vitorias"] += 1
             time_a["derrotas"] += 1
 
-    return list(classificacao.values())
+    return ordenar_classificacao(list(classificacao.values()))
 
 #==============================================================================================================================
 
 def ordenar_classificacao(classificacao):
-
     return sorted(
         classificacao,
         key=lambda time: (
-            time["pontos"],
-            time["vitorias"],
-            time["sets_vencidos"] - time["sets_perdidos"]
-        ),
-        reverse=True
+            -time["pontos"],
+            -time["vitorias"],
+            -(time["sets_vencidos"] - time["sets_perdidos"]),
+            time["nome"].lower()
+        )
     )
 
 #==============================================================================================================================

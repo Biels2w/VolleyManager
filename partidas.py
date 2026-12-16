@@ -92,6 +92,10 @@ def remover_partida(partidas, id_partida):
 #==============================================================================================================================
 
 def validar_resultado(sets_a, sets_b):
+    # Em Python, booleano também se comporta como inteiro(int).
+    # Essa verificação impede aceitar True ou False como quantidade de sets.
+    if type(sets_a) is not int or type(sets_b) is not int:
+        return False
 
     if sets_a == 3 and 0 <= sets_b <= 2:
         return True
