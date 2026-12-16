@@ -89,26 +89,6 @@ def executar_opcoes(times, partidas):
 
             remover_time(times, nome, partidas)
 
-            if not time_encontrado:
-                print("Time não encontrado.")
-
-            else:
-                possui_partida = False
-
-                for partida in partidas:
-
-                    if (
-                        partida["time_a"] is time_encontrado
-                        or partida["time_b"] is time_encontrado
-                    ):
-                        possui_partida = True
-                        break
-
-                if possui_partida:
-                    print("O time possui partidas cadastradas.")
-                else:
-                    remover_time(times, nome)
-
         elif opcao == "5":
             time_desejado = input("Em qual time deseja cadastrar o jogador: ")
 
