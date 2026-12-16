@@ -66,9 +66,10 @@ def listar_partidas(partidas):
 #==============================================================================================================================
 
 def buscar_partida(partidas, id_partida):
+    if type(id_partida) is not int or id_partida <= 0:
+        return None
 
     for partida in partidas:
-
         if partida["id"] == id_partida:
             return partida
 
