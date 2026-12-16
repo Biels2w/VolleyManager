@@ -1,4 +1,4 @@
-from times import buscar_time
+from src.times import buscar_time
 
 
 # CADASTRAR JOGADOR

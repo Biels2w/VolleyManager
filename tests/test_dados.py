@@ -3,11 +3,11 @@ from copy import deepcopy
 
 import pytest
 
-import dados
-from dados import carregar_dados, salvar_dados
-from times import editar_time, remover_time
-from partidas import cadastrar_partida, registrar_resultado
-from classificacao import gerar_classificacao
+import src.dados as dados
+from src.dados import carregar_dados, salvar_dados
+from src.times import editar_time, remover_time
+from src.partidas import cadastrar_partida, registrar_resultado
+from src.classificacao import gerar_classificacao
 
 
 @pytest.fixture

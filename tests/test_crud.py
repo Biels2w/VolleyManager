@@ -2,12 +2,12 @@ from copy import deepcopy
 
 import pytest
 
-from times import cadastrar_time, buscar_time, editar_time, remover_time, listar_times
-from jogadores import (
+from src.times import cadastrar_time, buscar_time, editar_time, remover_time, listar_times
+from src.jogadores import (
     cadastrar_jogador, buscar_jogador, editar_jogador, remover_jogador,
     listar_jogadores,
 )
-from partidas import cadastrar_partida, registrar_resultado
+from src.partidas import cadastrar_partida, registrar_resultado
 
 
 @pytest.fixture

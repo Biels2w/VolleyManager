@@ -1,5 +1,5 @@
-from times import buscar_time
-from classificacao import gerar_classificacao
+from src.times import buscar_time
+from src.classificacao import gerar_classificacao
 
 
 def calcular_estatisticas(times, partidas, nome_time):

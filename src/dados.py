@@ -3,12 +3,16 @@ import os
 from pathlib import Path
 import tempfile
 
-from times import buscar_time
-from partidas import validar_resultado
+from src.times import buscar_time
+from src.partidas import validar_resultado
 
 
-# Mantém o JSON ao lado do programa, independentemente da pasta do terminal.
-CAMINHO_DADOS = Path(__file__).resolve().parent / "campeonato.json"
+# Guarda o campeonato na pasta data, na raiz do projeto.
+CAMINHO_DADOS = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "campeonato.json"
+)
 
 
 def validar_nome(nome):
@@ -204,6 +208,10 @@ def salvar_dados(times, partidas, caminho=None):
     dados = preparar_dados(times, partidas)
 
     destino = Path(caminho) if caminho is not None else CAMINHO_DADOS
+
+    # Cria a pasta de destino caso ela ainda não exista.
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    
     temporario = None
 
     try:

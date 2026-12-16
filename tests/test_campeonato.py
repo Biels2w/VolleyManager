@@ -2,9 +2,9 @@ from copy import deepcopy
 
 import pytest
 
-from classificacao import calcular_pontos, gerar_classificacao, ordenar_classificacao, exibir_classificacao
-from estatisticas import calcular_estatisticas, exibir_estatisticas
-from partidas import cadastrar_partida, registrar_resultado, remover_partida
+from src.classificacao import calcular_pontos, gerar_classificacao, ordenar_classificacao, exibir_classificacao
+from src.estatisticas import calcular_estatisticas, exibir_estatisticas
+from src.partidas import cadastrar_partida, registrar_resultado, remover_partida
 
 
 @pytest.mark.parametrize("a,b,esperado", [

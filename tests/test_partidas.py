@@ -1,4 +1,4 @@
-from partidas import validar_resultado
+from src.partidas import validar_resultado
 
 
 def test_resultado_valido():

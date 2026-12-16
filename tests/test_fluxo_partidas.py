@@ -2,7 +2,7 @@ from copy import deepcopy
 
 import pytest
 
-from partidas import (
+from src.partidas import (
     cadastrar_partida, buscar_partida, remover_partida, registrar_resultado,
     validar_resultado, listar_partidas,
 )

@@ -1,4 +1,4 @@
-from times import buscar_time
+from src.times import buscar_time
 
 
 def cadastrar_partida(times, partidas, nome_time_a, nome_time_b):

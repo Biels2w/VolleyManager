@@ -222,3 +222,6 @@ __marimo__/
 # Dados locais do VolleyManager
 /campeonato.json
 /.campeonato-*.tmp
+
+/data/campeonato.json
+/data/.campeonato-*.tmp

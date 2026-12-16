@@ -1,11 +1,11 @@
-from classificacao import (
+from src.classificacao import (
     calcular_pontos,
     gerar_classificacao
 )
 
-from times import cadastrar_time
+from src.times import cadastrar_time
 
-from partidas import (
+from src.partidas import (
     cadastrar_partida,
     registrar_resultado
 )

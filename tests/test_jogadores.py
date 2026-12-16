@@ -1,5 +1,5 @@
-from times import cadastrar_time
-from jogadores import (
+from src.times import cadastrar_time
+from src.jogadores import (
     cadastrar_jogador,
     buscar_jogador,
     remover_jogador

@@ -1,9 +1,9 @@
-from times import cadastrar_time, listar_times, buscar_time, remover_time, editar_time
-from jogadores import cadastrar_jogador, listar_jogadores, buscar_jogador, remover_jogador, editar_jogador
-from partidas import cadastrar_partida, listar_partidas, buscar_partida, remover_partida, registrar_resultado
-from classificacao import exibir_classificacao
-from estatisticas import exibir_estatisticas
-from dados import salvar_dados, carregar_dados
+from src.times import cadastrar_time, listar_times, buscar_time, remover_time, editar_time
+from src.jogadores import cadastrar_jogador, listar_jogadores, buscar_jogador, remover_jogador, editar_jogador
+from src.partidas import cadastrar_partida, listar_partidas, buscar_partida, remover_partida, registrar_resultado
+from src.classificacao import exibir_classificacao
+from src.estatisticas import exibir_estatisticas
+from src.dados import salvar_dados, carregar_dados
 
 def salvar_com_seguranca(times, partidas):
     try:

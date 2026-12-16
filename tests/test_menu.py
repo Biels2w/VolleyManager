@@ -7,9 +7,9 @@ import sys
 
 import pytest
 
-import dados
-import menu
-from dados import carregar_dados
+import src.dados as dados
+from src import menu
+from src.dados import carregar_dados
 
 
 @pytest.fixture
@@ -148,25 +148,57 @@ def test_interrupcao_com_disco_indisponivel(caminho, monkeypatch, capsys):
 
 def test_entrada_main(caminho, monkeypatch):
     simular_entradas(monkeypatch, ["0"])
-    runpy.run_path(str(Path(menu.__file__).with_name("main.py")), run_name="__main__")
+
+    raiz = Path(menu.__file__).resolve().parent.parent
+
+    runpy.run_path(
+        str(raiz / "main.py"),
+        run_name="__main__"
+    )
+
     assert carregar_dados(caminho) == ([], [])
 
 
 def test_programa_real_em_subprocesso_de_outra_pasta(tmp_path):
-    # Cópia isolada: o teste nunca escreve dados na árvore real do projeto.
+    # Executa uma cópia isolada, preservando os dados do projeto real.
     projeto = tmp_path / "programa"
     projeto.mkdir()
-    for arquivo in Path(menu.__file__).parent.glob("*.py"):
-        shutil.copy2(arquivo, projeto / arquivo.name)
+
+    raiz = Path(menu.__file__).resolve().parent.parent
+
+    shutil.copy2(raiz / "main.py", projeto / "main.py")
+
+    shutil.copytree(
+        raiz / "src",
+        projeto / "src",
+        ignore=shutil.ignore_patterns("__pycache__")
+    )
+
     resultado = subprocess.run(
         [sys.executable, str(projeto / "main.py")],
-        input="1\nMinas\n1\nCruzeiro\n11\nMinas\nCruzeiro\n15\n1\n3\n2\n16\n0\n",
-        text=True, encoding="utf-8", capture_output=True, cwd=tmp_path,
-        env={**os.environ, "PYTHONIOENCODING": "utf-8"}, timeout=20,
+        input=(
+            "1\nMinas\n"
+            "1\nCruzeiro\n"
+            "11\nMinas\nCruzeiro\n"
+            "15\n1\n3\n2\n"
+            "16\n0\n"
+        ),
+        text=True,
+        encoding="utf-8",
+        capture_output=True,
+        cwd=tmp_path,
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+        timeout=20
     )
+
     assert resultado.returncode == 0, resultado.stderr
     assert "CLASSIFICAÇÃO DO CAMPEONATO" in resultado.stdout
     assert not resultado.stderr
-    times, partidas = carregar_dados(projeto / "campeonato.json")
-    assert len(times) == 2 and partidas[0]["sets_a"] == 3
+
+    times, partidas = carregar_dados(
+        projeto / "data" / "campeonato.json"
+    )
+
+    assert len(times) == 2
+    assert partidas[0]["sets_a"] == 3
     assert not (tmp_path / "campeonato.json").exists()

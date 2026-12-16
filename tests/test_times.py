@@ -1,4 +1,4 @@
-from times import (
+from src.times import (
     cadastrar_time,
     buscar_time,
     remover_time
