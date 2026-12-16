@@ -211,7 +211,7 @@ def salvar_dados(times, partidas, caminho=None):
 
     # Cria a pasta de destino caso ela ainda não exista.
     destino.parent.mkdir(parents=True, exist_ok=True)
-    
+
     temporario = None
 
     try:
