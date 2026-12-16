@@ -107,8 +107,6 @@ def exibir_classificacao(times, partidas):
 
     classificacao = gerar_classificacao(times, partidas)
 
-    classificacao = ordenar_classificacao(classificacao)
-
     print("\n" + "=" * 76)
     print("CLASSIFICAÇÃO DO CAMPEONATO")
     print("=" * 76)
