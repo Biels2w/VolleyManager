@@ -51,10 +51,9 @@ def executar_menu():
                 print(f"Time não encontrado! O time '{buscar}' não está cadastrado.")
         
         elif opcao == "4":
-
             nome = input("Digite o nome do time que deseja remover: ")
 
-            time_encontrado = buscar_time(times, nome)
+            remover_time(times, nome, partidas)
 
             if not time_encontrado:
                 print("Time não encontrado.")

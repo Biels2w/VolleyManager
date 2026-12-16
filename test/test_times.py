@@ -42,6 +42,6 @@ def test_remover_time():
     times = []
 
     cadastrar_time(times, "Minas")
-    remover_time(times, "Minas")
+    remover_time(times, "Minas", [])
 
     assert len(times) == 0

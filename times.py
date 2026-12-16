@@ -34,14 +34,26 @@ def buscar_time(times, nome):
 
 #================================================================================================
 
-def remover_time(times, nome):
+def remover_time(times, nome, partidas):
     time_encontrado = buscar_time(times, nome)
 
     if time_encontrado:
+        # Impede excluir um time que ainda participa de alguma partida.
+        for partida in partidas:
+            if (
+                partida["time_a"] is time_encontrado
+                or partida["time_b"] is time_encontrado
+            ):
+                print(
+                    "O time possui partidas cadastradas. "
+                    "Remova as partidas primeiro."
+                )
+                return
+
         times.remove(time_encontrado)
         print(f"O time '{time_encontrado['nome']}' foi removido.")
     else:
-        print(f"Time não encontrado! O time '{nome}' não está cadastrado. ")
+        print(f"Time não encontrado! O time '{nome}' não está cadastrado.")
 
 #================================================================================================
 
